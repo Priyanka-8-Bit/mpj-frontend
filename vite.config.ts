@@ -8,5 +8,12 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5174,
     strictPort: false,
+    allowedHosts: ['*'],
+    middlewareMode: false,
+    hmr: {
+      protocol: 'ws',
+      host: '0.0.0.0',
+      port: 5174,
+    },
   },
 })

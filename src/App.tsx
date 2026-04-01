@@ -1,124 +1,41 @@
 import { useState } from 'react';
-import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
-import Transactions from './pages/Transactions';
-import Analytics from './pages/Analytics';
-import Security from './pages/Security';
 import './App.css';
 
-type Page = 'login' | 'dashboard' | 'transactions' | 'analytics' | 'security';
-
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('login');
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  const renderPage = () => {
-    if (!isAuthenticated && currentPage !== 'login') {
-      return <Login />;
-    }
-
-    switch (currentPage) {
-      case 'login':
-        return <Login />;
-      case 'dashboard':
-        return <Dashboard />;
-      case 'transactions':
-        return <Transactions />;
-      case 'analytics':
-        return <Analytics />;
-      case 'security':
-        return <Security />;
-      default:
-        return <Login />;
-    }
-  };
-
-  // Update navigation links to work with the current state
-  // This is a simple implementation - in a real app, you'd use React Router
+  const [currentPage, setCurrentPage] = useState('login');
 
   return (
-    <div className="app-container">
-      {renderPage()}
-      
-      {/* Navigation Footer for Demo - shows available pages */}
-      {isAuthenticated && (
-        <div className="fixed bottom-6 left-6 z-40">
-          <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 space-y-2">
-            <p className="text-xs font-semibold text-gray-600 px-2 mb-3">Demo Navigation</p>
-            <button
+    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-100">
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <h1 className="text-5xl font-bold text-blue-600 mb-4">💰 SecureBank</h1>
+          <p className="text-xl text-gray-600 mb-8">Your Secure Banking Portal</p>
+          
+          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-md">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">Welcome!</h2>
+            <p className="text-gray-600 mb-6">
+              This is your secure banking application.
+            </p>
+            
+            <div className="space-y-2 text-left mb-6">
+              <p className="text-sm text-gray-700">✅ React 19 + TypeScript</p>
+              <p className="text-sm text-gray-700">✅ Tailwind CSS Styling</p>
+              <p className="text-sm text-gray-700">✅ Vite Build Tool</p>
+            </div>
+
+            <button 
               onClick={() => setCurrentPage('dashboard')}
-              className={`block w-full text-left px-4 py-2 rounded-lg text-sm transition-all ${
-                currentPage === 'dashboard'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
+              className="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white py-3 rounded-lg font-semibold hover:shadow-lg transition-all"
             >
-              Dashboard
-            </button>
-            <button
-              onClick={() => setCurrentPage('transactions')}
-              className={`block w-full text-left px-4 py-2 rounded-lg text-sm transition-all ${
-                currentPage === 'transactions'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              Transactions
-            </button>
-            <button
-              onClick={() => setCurrentPage('analytics')}
-              className={`block w-full text-left px-4 py-2 rounded-lg text-sm transition-all ${
-                currentPage === 'analytics'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              Analytics
-            </button>
-            <button
-              onClick={() => setCurrentPage('security')}
-              className={`block w-full text-left px-4 py-2 rounded-lg text-sm transition-all ${
-                currentPage === 'security'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              Security
-            </button>
-            <hr className="my-2" />
-            <button
-              onClick={() => {
-                setIsAuthenticated(!isAuthenticated);
-                setCurrentPage(isAuthenticated ? 'login' : 'dashboard');
-              }}
-              className="block w-full text-left px-4 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-all"
-            >
-              {isAuthenticated ? 'Logout' : 'Login (Simulate)'}
+              Enter Dashboard →
             </button>
           </div>
-        </div>
-      )}
 
-      {/* Simulate login for demo - click the button or enter credentials */}
-      {!isAuthenticated && currentPage === 'login' && (
-        <div className="fixed top-6 right-6 bg-white rounded-lg shadow-lg p-4 border border-blue-200 z-40 max-w-xs">
-          <p className="text-sm text-gray-700 mb-3">
-            👋 Welcome! For demo, you can:
-          </p>
-          <button
-            onClick={() => {
-              setIsAuthenticated(true);
-              setCurrentPage('dashboard');
-            }}
-            className="btn-primary w-full text-sm"
-          >
-            Enter as Demo User
-          </button>
-          <p className="text-xs text-gray-500 mt-3 text-center">
-            Use any email & password in the form, then verify OTP
+          <p className="text-gray-600 mt-8 text-sm">
+            If you see this page, the server is working! ✨
           </p>
         </div>
-      )}
+      </div>
     </div>
   );
 }
